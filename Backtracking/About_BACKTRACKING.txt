@@ -1,0 +1,8 @@
+Backtrack(state):
+    if solution found:
+        record solution
+
+    for each possible choice:
+        make choice
+        Backtrack(new_state)
+        undo choice
