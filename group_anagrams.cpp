@@ -2,45 +2,21 @@
 #include<vector>
 #include<string>
 #include<unordered_map>
+#include<algorithm>
 using namespace std;
 vector<vector<string>>groupAnagrams(vector<string>&s){
-    if(s.empty())
-    return {{""}};
-vector<bool>grouped(s.size(),false);
+// we will create a unordered_map;
+unordered_map<string,vector<string>>groups;
+for(string s0:s){
+    string s1 =s0;
+    sort(s1.begin(),s1.end());
+    groups[s1].push_back(s0);
+}
+// now the unordered_map contains all the groups,lets iterate through it
 vector<vector<string>>result;
-for(int i=0;i<s.size();i++){
-// we will from a group of anagrams corresponding to each of the string element!
-if(grouped[i]) continue;
-vector<string>unit;
-unit.push_back(s[i]);
-grouped[i]=true;
-for(int j=i+1;j<s.size();j++){
-    // we will create a unordered_map for each of the string element!
-    if(s[j].length()!=s[i].length())
-    continue;
-    unordered_map<char,int>elements;
-    for(char c:s[j])
-        elements[c]++;
-    // now that the hash map is created;
-    int check=1;
-    for(char c:s[i]){
-        if(elements.find(c)!=elements.end()&&elements[c]>0)
-        elements[c]--;
-        else{
-            check=0;
-            break;
-        }
-    }
-    if(check)// that means if its a match! then push it in unit and mark it as grouped!
-    {
-        unit.push_back(s[j]);
-        grouped[j]=true;
+for(const auto& anagram:groups)
+result.push_back(anagram.second);
 
-    }
-}
-// for each element , we will push its group anagram in result;
-result.push_back(unit);
-}
 return result;
 }
 
