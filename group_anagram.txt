@@ -1,0 +1,4 @@
+Its a fantastic problem , which kind of gives you taste of hashing ,like you use a property to transfer the data into a particular format!
+Mind it , its not exactly hashing , but its similar in a way that you have to identify !
+in hashing a property/ functional transform is used to allocate a unique location!
+whereas here we use a property which we apply on the some string which unifies them or helps you to make a same value. 
