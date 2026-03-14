@@ -1,0 +1,8 @@
+Its pretty simple , doesn't care about strict sorting!
+you just have to remember 2 things and that is its mapping with the flat array!
+for index i:
+leftChild=2*i+1
+rightChild=2*i+2
+parent=(i-1)/2
+// for min-heap the property holds:
+parent<=child(That's MIN HEAP PROPERTY)
