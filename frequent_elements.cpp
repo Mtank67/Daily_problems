@@ -1,8 +1,8 @@
 #include<iostream>
 #include<vector>
 #include<unordered_map>
+#include<queue>
 #include<utility>/// pair!
-#include<algorithm>// sort
 #include<functional>// greater
 using namespace std;
 
@@ -13,20 +13,20 @@ vector<int> topKFrequent(vector<int>&nums,int k){
 unordered_map<int,int> map_elements;
 for(int i=0;i<nums.size();i++)
     map_elements[nums[i]]++;
-vector<pair<int ,int>>vec;
-for(auto const& p:map_elements){
-    vec.push_back({p.second,p.first});
+// now that we have the map , will set up a mini heap of size k and push the elmenets
+priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>minHeap;
+for(const auto& entry:map_elements){
+    minHeap.push({entry.second,entry.first});
+    if(minHeap.size()>k)
+    minHeap.pop();
 }
-// now we have the pairs
-sort(vec.begin(),vec.end(),[](const auto&a,const auto&b){
-    return a.first>b.first;// true if first  value is larger!
-});
+// now we will create a vector result and store these elements
 vector<int>result;
-for(int i=0;i<k;i++){
-    result.push_back(vec[i].second);
+while(!minHeap.empty()){
+    result.push_back(minHeap.top().second);
+    minHeap.pop();
 }
 return result;
-
 }
 
 int main(){
